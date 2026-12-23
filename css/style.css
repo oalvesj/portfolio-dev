@@ -1,0 +1,233 @@
+:root {
+    --bg: #0b0b0d;
+    --card: #16161a;
+    --border: #29292e;
+    --texto: #e1e1e6;
+    --muted: #a8a8b3;
+    --roxo: #8257e6;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: "Segoe UI", Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--texto);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 80px 24px;
+}
+
+/* ===== Apresentacao ===== */
+.hero {
+    text-align: center;
+    margin-bottom: 120px;
+}
+
+.hero__foto {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 54px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, #8257e6, #04d361);
+    border: 4px solid var(--card);
+    box-shadow: 0 0 0 2px var(--roxo);
+}
+
+.hero__saudacao {
+    margin-top: 24px;
+    color: var(--muted);
+    font-size: 15px;
+}
+
+.hero__saudacao strong {
+    color: var(--roxo);
+}
+
+.hero__titulo {
+    font-size: 48px;
+    margin: 8px 0 16px;
+}
+
+.hero__sobre {
+    max-width: 640px;
+    margin: 0 auto;
+    color: var(--muted);
+    font-size: 16px;
+}
+
+/* ===== Tags de skills ===== */
+.skills {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 32px;
+}
+
+.skill {
+    padding: 6px 18px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    background-color: var(--cor);
+}
+
+/* ===== Titulos de secao ===== */
+.secao__label {
+    text-align: center;
+    color: var(--roxo);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    font-size: 13px;
+}
+
+.secao__titulo {
+    text-align: center;
+    font-size: 32px;
+    margin: 8px 0 48px;
+}
+
+/* ===== Grid de projetos ===== */
+.projetos__grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+}
+
+.card {
+    display: flex;
+    gap: 16px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    border-color: var(--roxo);
+}
+
+.card__thumb {
+    width: 110px;
+    height: 110px;
+    flex-shrink: 0;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--c1), var(--c2));
+}
+
+.card__titulo {
+    font-size: 17px;
+    margin-bottom: 4px;
+}
+
+.card__desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 12px;
+}
+
+.card__tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background-color: #202024;
+    border: 1px solid var(--border);
+    color: var(--muted);
+}
+
+/* ===== Contato ===== */
+.contato {
+    margin-top: 120px;
+}
+
+.contato__grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+}
+
+.contato__item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    color: var(--texto);
+    text-decoration: none;
+    font-weight: 600;
+    transition: border-color 0.2s, transform 0.2s;
+}
+
+.contato__item:hover {
+    border-color: var(--roxo);
+    transform: translateY(-4px);
+}
+
+.contato__icone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background-color: var(--roxo);
+    color: #fff;
+    font-weight: 700;
+}
+
+/* ===== Rodape ===== */
+.rodape {
+    text-align: center;
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 80px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+}
+
+/* ===== Responsivo ===== */
+@media (max-width: 720px) {
+    .hero__titulo { font-size: 36px; }
+    .projetos__grid { grid-template-columns: 1fr; }
+    .contato__grid { grid-template-columns: repeat(2, 1fr); }
+    .card { flex-direction: column; }
+    .card__thumb { width: 100%; height: 150px; }
+}
